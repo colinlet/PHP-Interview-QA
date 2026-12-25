@@ -10,7 +10,7 @@
     "rebuild-indexes": "python3 scripts/rebuild_all_indexes.py && python3 scripts/build_difficulty_index.py"
   },
   "devDependencies": {
-    "@mermaid-lint/cli": "^0.86.0",
+    "@mermaid-lint/cli": "^0.86.2",
     "vitepress": "^1.6.3"
   },
   "dependencies": {
