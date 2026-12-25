@@ -36,7 +36,7 @@ PHP 5.3 引入了 Late Static Binding（后期静态绑定），通过 `static::
 ```mermaid
 flowchart LR
     A["class Parent<br/>self::create()"] -->|self 永远指向| A
-    B["class Child extends Parent"] -->|Child::create() 内部<br/>self:: 仍指向 Parent| A
+    B["class Child extends Parent"] -->|"Child::create() 内部<br/>self:: 仍指向 Parent"| A
     B -->|static:: 指向| B
 ```
 

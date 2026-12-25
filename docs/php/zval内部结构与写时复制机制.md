@@ -53,7 +53,7 @@ sequenceDiagram
     Note over A,Arr: 初始：$a = [1, 2, 3]
     A->>Arr: value.arr 指向
 
-    Note over A,B,Arr: $b = $a — 仅复制 zval（16 B）
+    Note over A,Arr: $b = $a — 仅复制 zval（16 B）
     B->>Arr: value.arr 同样指向（refcount → 2）
 
     Note over B,Arr: $b[] = 4 — 触发写操作

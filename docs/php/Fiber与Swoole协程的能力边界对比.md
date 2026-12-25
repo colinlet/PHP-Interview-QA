@@ -31,22 +31,22 @@ Fiber 本身**不了解、也不干预**任何 I/O 操作。在 Fiber 内部调�
 
 ```mermaid
 sequenceDiagram
-    participant Loop as 事件循环（Revolt）
+    participant EL as 事件循环（Revolt）
     participant F1 as Fiber A（HTTP 请求）
     participant F2 as Fiber B（DB 查询）
     participant OS as 操作系统 I/O
 
-    Loop->>F1: fiber->start()
+    EL->>F1: fiber->start()
     F1->>OS: 发起非阻塞 socket 连接
-    F1->>Loop: Fiber::suspend()（等待连接就绪）
-    Loop->>F2: fiber->start()
+    F1->>EL: Fiber::suspend()（等待连接就绪）
+    EL->>F2: fiber->start()
     F2->>OS: 发起非阻塞 DB 查询
-    F2->>Loop: Fiber::suspend()（等待结果）
-    OS-->>Loop: socket 就绪
-    Loop->>F1: fiber->resume()
-    F1->>Loop: 任务完成
-    OS-->>Loop: DB 结果就绪
-    Loop->>F2: fiber->resume()
+    F2->>EL: Fiber::suspend()（等待结果）
+    OS-->>EL: socket 就绪
+    EL->>F1: fiber->resume()
+    F1->>EL: 任务完成
+    OS-->>EL: DB 结果就绪
+    EL->>F2: fiber->resume()
 ```
 
 这意味着：**代码中所有 I/O 操作都必须换用事件循环提供的异步版本**，无法透明使用 PHP 原生 I/O 函数。

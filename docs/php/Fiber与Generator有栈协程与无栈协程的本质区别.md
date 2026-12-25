@@ -40,7 +40,7 @@ PHP 8.1 引入的 Fiber 持有一个独立的 C 级执行栈。`Fiber::suspend()
 stateDiagram-v2
     [*] --> created : new Fiber(callable)
     created --> running : fiber->start()
-    running --> suspended : Fiber::suspend()
+    running --> suspended : Fiber#58;#58;suspend()
     suspended --> running : fiber->resume()
     running --> terminated : callable 返回
     terminated --> [*]
