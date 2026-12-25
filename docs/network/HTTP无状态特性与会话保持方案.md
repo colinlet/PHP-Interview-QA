@@ -40,7 +40,7 @@ sequenceDiagram
     C->>S: POST /login (用户名+密码)
     S->>R: 创建 Session，存储用户信息
     R-->>S: session_id = "abc123"
-    S-->>C: Set-Cookie: PHPSESSID=abc123; HttpOnly; Secure
+    S-->>C: Set-Cookie: PHPSESSID=abc123#59; HttpOnly#59; Secure
     
     C->>S: GET /profile (Cookie: PHPSESSID=abc123)
     S->>R: 查询 session_id=abc123

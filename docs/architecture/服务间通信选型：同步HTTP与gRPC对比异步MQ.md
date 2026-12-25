@@ -58,7 +58,7 @@ sequenceDiagram
     A->>C: Request（Protobuf over HTTP/2）
     C-->>A: Response（同步阻塞等待）
 
-    Note over A,B,C: 异步调用（MQ）
+    Note over A,C: 异步调用（MQ）
     A->>B: Publish Event（持久化落盘）
     B-->>A: ACK（已持久化，A 立即返回）
     Note over A: A 无需等待 C 处理结果
